@@ -13,6 +13,7 @@ import worksRoute from "./routes/works.js";
 import postsRoute from "./routes/posts.js";
 import socialRoute from "./routes/social.js";
 import contactRoute from "./routes/contact.js";
+import chatbotRoute from "./routes/chatbot.js";
 
 // Windows/some networks: Node's DNS resolver refuses SRV queries against the
 // local/router DNS server even though the OS resolver handles them fine.
@@ -59,6 +60,7 @@ app.use("/api", worksRoute);
 app.use("/api", postsRoute);
 app.use("/api", socialRoute);
 app.use("/api", contactRoute);
+app.use("/api", chatbotRoute);
 
 const PORT = process.env.PORT || 5000;
 
