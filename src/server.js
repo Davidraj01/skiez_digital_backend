@@ -14,6 +14,7 @@ import postsRoute from "./routes/posts.js";
 import socialRoute from "./routes/social.js";
 import contactRoute from "./routes/contact.js";
 import chatbotRoute from "./routes/chatbot.js";
+import StoredImage from "./models/StoredImage.js";
 
 // Windows/some networks: Node's DNS resolver refuses SRV queries against the
 // local/router DNS server even though the OS resolver handles them fine.
@@ -52,6 +53,21 @@ app.options("*", cors(corsOptions));
 
 // Uploaded images
 app.use("/uploads", express.static(path.resolve("uploads")));
+// Admin-uploaded images are stored in MongoDB (disk on Render is ephemeral)
+app.get("/uploads/:folder/:filename", async (req, res, next) => {
+  try {
+    const img = await StoredImage.findOne({
+      folder: req.params.folder,
+      filename: req.params.filename,
+    });
+    if (!img) return res.status(404).end();
+    res.set("Content-Type", img.contentType);
+    res.set("Cache-Control", "public, max-age=31536000, immutable");
+    res.send(img.data);
+  } catch (e) {
+    next(e);
+  }
+});
 
 // API routes
 app.use("/api", applicationsRoute);
