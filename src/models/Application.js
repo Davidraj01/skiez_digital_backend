@@ -10,7 +10,7 @@ const ApplicationSchema = new mongoose.Schema(
     roleTitle: { type: String, default: "" },
     category: {
       type: String,
-      enum: ["jobs", "internships", "trainee"],
+      enum: ["jobs", "internships"],
       default: "jobs",
     },
     // kept for audit if you still want to store meta (no disk file)
